@@ -59,6 +59,7 @@ set -g @rose_pine_bar_bg_disabled_color_option 'default'
 set -g @rose_pine_only_windows 'on' # Leaves only the window module, for max focus and space
 set -g @rose_pine_window_status_separator "  " # Changes the default icon that appears between window names
 set -g @rose_pine_disable_active_window_menu 'on' # Disables the menu that shows the active window on the left
+set -g @rose_pine_status_left_override ' ' # Overrides the whole left section with a custom string (accepts a single space for a blank left side)
 set -g @rose_pine_default_window_behavior 'on' # Forces tmux default window list behaviour
 
 set -g @rose_pine_show_current_program 'on' # Forces tmux to show the current running program as window name
