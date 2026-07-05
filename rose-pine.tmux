@@ -215,6 +215,11 @@ main() {
     status_right_append_section="$(get_tmux_option "@rose_pine_status_right_append_section" "")"
     readonly status_right_append_section
 
+    # Full override of the left section (even to a single space)
+    local status_left_override
+    status_left_override="$(get_tmux_option "@rose_pine_status_left_override" "__UNSET__")"
+    readonly status_left_override
+
     # Settings that allow user to choose their own icons and status bar behaviour
     # START
     local current_window_icon
@@ -462,6 +467,11 @@ main() {
     if [[ "$only_windows" == "on" ]]; then
         set status-left ""
         set status-right ""
+    fi
+
+    # Wins over every other left-section setting above
+    if [[ "$status_left_override" != "__UNSET__" ]]; then
+        set status-left "$status_left_override"
     fi
 
 
